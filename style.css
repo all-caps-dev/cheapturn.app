@@ -1,0 +1,195 @@
+/* CSS. cheapturn.app. Three colours do most of the work: the ground, white for pictures,
+   black for what is hidden. The two charts keep their own colours. */
+@font-face{font-family:"Atkinson Next";src:url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Atkinson Mono";src:url(fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* Stand-ins with the same widths and heights, so the page does not move when the fonts arrive. */
+@font-face{font-family:"Next Stand-in";src:local("Arial"),local("ArialMT"),local("Liberation Sans");font-weight:400;size-adjust:99%;ascent-override:99%;descent-override:32.3%;line-gap-override:0%}
+@font-face{font-family:"Next Stand-in";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");font-weight:700;size-adjust:99.4%;ascent-override:98.6%;descent-override:32.2%;line-gap-override:0%}
+@font-face{font-family:"Mono Stand-in";src:local("Menlo"),local("Menlo-Regular"),local("Courier New"),local("Liberation Mono");size-adjust:105%;ascent-override:93.3%;descent-override:30.5%;line-gap-override:0%}
+
+:root{
+  color-scheme:light dark;
+  --ground:#ffb3c4;
+  --ink:#000;
+  --on-ink:#fff;
+  --gap:0px;                 /* space between the picture and the text */
+  --sans:"Atkinson Next","Next Stand-in",system-ui,sans-serif;
+  --mono:"Atkinson Mono","Mono Stand-in",ui-monospace,Menlo,monospace;
+  /* the charts */
+  --c-paper:#faf9f3; --c-ink:#131f30; --c-blue:#1646bd; --c-rust:#ac3617; --c-tint:#e3ebff; --c-muted:#425269; --c-rule:#c1c8d1;
+}
+/* The dark ground stops at a mid tone on purpose: any darker and the black bars would vanish. */
+@media (prefers-color-scheme:dark){:root{
+  --ground:#9e3b66;--ink:#fff;--on-ink:#9e3b66;
+  --c-paper:#0f1724; --c-ink:#f3f5f9; --c-blue:#8db0ff; --c-rust:#ff9b7a; --c-tint:#1b2a4a; --c-muted:#b6c1d0; --c-rule:#465468;
+}}
+
+*{box-sizing:border-box}
+html{background:var(--ground);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;container-type:inline-size;color:var(--ink);font:400 1.125rem/1.5 var(--sans)}
+h1,h2,h3,p,dl,dd,ol{margin:0}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word}
+p{text-wrap:pretty}
+.wrap{width:100%;max-width:84rem;margin-inline:auto;padding-inline:1rem}
+a{color:inherit;text-decoration-thickness:.09em;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:.18em}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#setup:focus{outline:0}
+code{font-family:var(--mono)}
+[hidden]{display:none!important}
+
+button{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;padding:.5rem 1.25rem;border:2px solid var(--ink);border-radius:0;background:var(--ink);color:var(--on-ink);font:700 1.0625rem/1.2 var(--sans);cursor:pointer;touch-action:manipulation}
+button:hover{background:transparent;color:var(--ink)}
+
+.skip{position:absolute;left:1rem;top:0;padding:.75rem 1rem;background:var(--ink);color:var(--on-ink);transform:translateY(-110%);z-index:9}
+.skip:focus{transform:none}
+
+/* Header */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1rem;padding-block:.125rem}
+.name{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.top nav{display:flex;flex-wrap:wrap;column-gap:1.25rem;font-size:1rem}
+.top nav a{padding-block:.5rem}
+h1{font-size:1.25rem;line-height:1.2;font-weight:700;letter-spacing:-.012em;margin-block:0 .5rem}
+
+/* Demo */
+.cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1rem;min-height:1.75rem;font-size:1rem;line-height:1.3;font-weight:700}
+.cap button{min-width:6.5rem;min-height:1.75rem;padding:.125rem .75rem;font-size:.9375rem}
+.picture{position:relative;line-height:0}
+.picture img{width:100%;height:auto;border-radius:10px}
+.bar{position:absolute;left:calc(var(--x)*100%);top:calc(var(--y)*100%);width:calc(var(--w)*100%);height:calc(var(--h)*100%);background:#000;transform-origin:0 50%;forced-color-adjust:none}
+.side + .side{margin-top:.5rem}
+.text{list-style:none;padding:0;font:500 1rem/1.4 var(--mono);letter-spacing:-.01em}
+.text li{overflow-wrap:break-word}
+.hid span{display:inline-block;max-width:100%;background:#000;color:#fff;padding-inline:.5em;font-weight:700;forced-color-adjust:none}
+.fly{position:absolute;left:0;top:0;pointer-events:none;transform-origin:0 0;border-radius:3px;z-index:2;will-change:transform,opacity}
+.stage{position:relative}
+
+/* Setup */
+.setup{margin-top:1.25rem}
+.setup h2,.facts h2{font-size:1.5rem;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.setup h2{margin-bottom:.5rem}
+.setup h3{font-size:1.25rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-bottom:.5rem}
+.setup p{max-width:38rem}
+.setup p + p{margin-top:.75rem}
+.setup > div + div{margin-top:2rem}
+.send{margin-bottom:1rem}
+.send button{width:100%}
+.cmd{display:flex;flex-wrap:wrap;align-items:stretch;background:#fff;color:#000;border:2px solid #000;margin-top:.625rem}
+.cmd code{flex:1 1 16rem;min-width:0;padding:.75rem;font-weight:500;font-size:1.0625rem;line-height:1.4;letter-spacing:-.02em;overflow-wrap:anywhere}
+.cmd code span{display:inline-block;max-width:100%}
+.cmd button{flex:1 0 6.5rem;border:0;background:#000;color:#fff}
+.cmd button:hover{background:#fff;color:#000;text-decoration:underline;text-underline-offset:.2em}
+.cmd button:focus-visible{outline-color:#fff;outline-offset:-6px}
+.cmd button:hover:focus-visible{outline-color:#000}
+.said{font-weight:700}
+.said:not(:empty){margin-top:.5rem}
+.setup .warn{margin-top:.75rem}
+.steps{padding-left:1.5rem;max-width:38rem}
+.steps li{padding-left:.25rem}
+.steps li + li{margin-top:.375rem}
+.steps li::marker{font-weight:700}
+.steps + h3{margin-top:1.75rem}
+
+/* 82% */
+.claim{margin-top:4rem}
+.claim h2{font-size:clamp(2.5rem,8.2vw,6.5rem);line-height:.95;font-weight:800;letter-spacing:-.04em;margin-bottom:2rem}
+.claim h2 span{display:block;margin-top:.5em;font-size:max(1.375rem,.34em);line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.cut > div + div{margin-top:.75rem}
+.cut dt{font-weight:700}
+.cut dd{display:flex;align-items:center;min-height:2.75rem}
+/* White with an outline, not black: black on this page means hidden. */
+.cut .full,.cut .less::before{background:#fff;color:#000;border:2px solid var(--ink)}
+.cut .less::before{content:"";flex:none;align-self:stretch;width:17.953%}   /* 980,699 / 5,462,472 */
+.cut span{padding-inline:.75rem}
+.claim p{max-width:36rem}
+.claim p + p,.facts p + p,.limit p + p{margin-top:.75rem}
+.claim .cut + div{margin-top:1.25rem}
+
+/* Charts */
+.charts{margin-top:3.5rem;display:grid;gap:1.5rem}
+.chart{background:var(--c-paper);color:var(--c-ink);border-radius:10px;overflow:hidden}
+.chart :focus-visible{outline-color:var(--c-ink)}
+.chart h2{padding:1.25rem 1rem 0;font-size:clamp(1.75rem,4.6vw,3.5rem);line-height:1.05;font-weight:700;letter-spacing:-.03em;hyphens:auto}
+.chart h2 span{display:block;color:var(--c-blue)}
+/* The drawings are shared with the docs, and so are these class names. */
+.plot{display:block;height:auto;margin:1.25rem auto 1rem}
+.plot.narrow{width:calc(100% - 1.5rem);max-width:30rem}
+.plot.wide{display:none;width:calc(100% - 5rem)}
+.plot text{font:600 34px var(--sans);letter-spacing:-.7px}
+.plot .end{text-anchor:end}.plot .mid{text-anchor:middle}
+.plot .num{font-size:59px;font-weight:700;letter-spacing:-2px}
+.plot .step{font-size:39px;letter-spacing:-1px}
+.plot .axis{font-size:30px;letter-spacing:-.4px}
+.chart-small .axis{font-size:34px}
+.plot .paper{fill:var(--c-paper)}.plot .tint{fill:var(--c-tint)}.plot .ink{fill:var(--c-ink)}.plot .muted{fill:var(--c-muted)}.plot .grid{fill:var(--c-rule)}.plot .blue{fill:var(--c-blue)}.plot .rust{fill:var(--c-rust)}
+.plot .line,.mark path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.plot .s-paper{stroke:var(--c-paper)}.plot .s-ink{stroke:var(--c-ink)}.plot .s-blue,.mark path{stroke:var(--c-blue)}.plot .s-rust{stroke:var(--c-rust)}
+.limit{display:flex;flex-direction:column;gap:.5rem;padding:1rem;background:var(--c-tint)}
+.limit > div{min-width:0}
+.limit p{overflow-wrap:break-word}
+.limit p{max-width:46rem;font-size:1.0625rem}
+.mark{flex:none;width:1.75rem;height:1.8rem;overflow:visible;margin-top:.1rem}
+summary{width:fit-content;padding-block:.5rem;margin-top:.25rem;font-weight:700;text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.18em;cursor:pointer}
+summary:hover{text-decoration-thickness:.18em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem;margin-top:.25rem}
+caption{text-align:left;padding-bottom:.25rem}
+th,td{padding:.3rem .75rem .3rem 0;text-align:right;border-top:1px solid var(--c-muted)}
+th:first-child{text-align:left}
+thead th{vertical-align:bottom;border-top:0}
+
+/* Short facts, on the same two columns as the demo */
+.facts{margin-top:3.5rem;padding-bottom:4rem;display:grid;gap:2.5rem}
+.facts h2{margin-bottom:.5rem}
+.facts p{max-width:36rem}
+
+/* A Mac does not need to send itself the link */
+@media (hover:hover) and (pointer:fine){.send{display:none}}
+
+/* room for the icon beside the words */
+@container (min-width:20rem){.limit{flex-direction:row;gap:1rem}}
+@container (min-width:36rem){
+  .wrap{padding-inline:2rem}
+  h1{font-size:1.625rem}
+  .text{font-size:1.125rem}
+  .send button{width:auto}
+  .cmd button{flex-grow:0}
+  .chart h2{padding:2rem 2rem 0}
+  .limit{padding:1.25rem 2rem}
+}
+
+/* Side by side. Every text line sits level with its line in the picture, and each bar runs
+   from the picture, across the gap, into the text. Container queries in rem, so the page also
+   drops to one column when text is set to 200%. */
+@container (min-width:60rem){
+  .wrap{padding-inline:3.5rem}
+  .top{padding-block:.75rem}
+  .name{font-size:1.5rem}
+  h1{font-size:1.875rem;margin-block:.25rem 1rem}
+  .stage,.cols{--gap:clamp(3rem,8vw,7.5rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gap)}
+  .side{display:flex;flex-direction:column}
+  .cap{margin-bottom:.4rem}
+  .side + .side,.setup > div + div,.claim .cut + div{margin-top:0}
+  /* whole pixels, so the two halves of a bar meet without a step */
+  .bar{width:calc((1 - var(--x))*100% + var(--gap) + 1px);top:round(calc(var(--y)*100%),1px);height:round(calc(var(--h)*100%),1px)}
+  .text{position:relative;flex:1}
+  .text li{position:absolute;left:0;top:calc(var(--y)*100%);height:calc(var(--h)*100%);display:flex;align-items:center;white-space:nowrap}
+  .text .hid{top:round(calc(var(--y)*100%),1px);height:round(calc(var(--h)*100%),1px)}
+  .hid span{display:flex;align-items:center;height:100%;padding-inline:0 1.25rem}
+  .setup{margin-top:1.75rem}
+  .setup h2,.facts h2{font-size:1.75rem;margin:0}
+  .setup h2{margin-bottom:.25rem}
+  .setup > div + div{padding-top:.375rem}
+  .claim{margin-top:5rem}
+  .charts{gap:2.5rem}
+  .chart h2{padding:2.5rem 2.5rem 0}
+  .plot.narrow{display:none}
+  .plot.wide{display:block;margin-block:1.75rem 1.5rem}
+  .limit{padding:1.5rem 2.5rem;gap:1.5rem}
+  .mark{width:2.25rem;height:2.33rem}
+  .facts{margin-top:4.5rem;gap:3rem;padding-bottom:6rem}
+}
+@container (min-width:76rem){ .text{font-size:1.25rem} }
+
+/* 404.html */
+.lost{padding-block:2rem 4rem}

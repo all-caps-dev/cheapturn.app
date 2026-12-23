@@ -3,12 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<title>cheapturn: screenshots into text for Claude Code</title>
+<meta name="description" content="Cheapturn reads a screenshot on your Mac, hides the secrets it finds, and gives Claude Code the text instead of the picture. Free and open source.">
+<link rel="canonical" href="https://cheapturn.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cheapturn">
+<meta property="og:url" content="https://cheapturn.app/">
+<meta property="og:title" content="cheapturn: screenshots into text for Claude Code">
+<meta property="og:description" content="It reads a screenshot on your Mac, hides the secrets it finds, and gives Claude Code the text instead of the picture.">
+<meta property="og:image" content="https://cheapturn.app/img/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A made-up screenshot of a failed deploy beside the text Claude Code gets. Black bars run from the email and the AWS key in the picture to the labels [EMAIL] and [AWS_KEY] in the text.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<title>cheapturn</title>
-<style>body{font:1.25rem/1.5 system-ui,sans-serif;margin:4rem 1.5rem}</style>
+<meta name="theme-color" content="#ffb3c4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#9e3b66" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><h1>cheapturn opens in January.</h1></main>
+<a class="skip" href="#setup">Skip to setup</a>
+
+<header class="top wrap">
+  <p class="name">cheapturn</p>
+  <nav aria-label="Main">
+    <a href="https://docs.cheapturn.app">Docs</a>
+    <a href="https://github.com/all-caps-dev/cheapturn">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Cheapturn turns a screenshot into text for Claude Code and hides the secrets it finds.</h1>
+
+    <!-- DEMO. The finished state is plain HTML and CSS, so it is complete with no JavaScript.
+         --x --y --w --h are fractions of the picture: where each line sits, and each black bar.
+         The bars are the boxes cheapshot 0.7.3 painted on this picture. -->
+    <section class="demo" aria-label="Demo">
+      <div class="stage" id="stage">
+        <div class="side">
+          <p class="cap">A made-up screenshot</p>
+          <div class="picture" id="picture">
+            <img src="img/screenshot.png" width="1200" height="750" alt="Made-up screenshot of a failed deploy. The port is 3000 and the app needs 8080. Below that are an owner’s email and an AWS key, each covered by a black bar.">
+            <i class="bar" style="--x:.0433;--y:.5227;--w:.4042;--h:.1133"></i>
+            <i class="bar" style="--x:.0492;--y:.8413;--w:.4758;--h:.0733"></i>
+          </div>
+        </div>
+        <div class="side">
+          <div class="cap"><p id="cap-text">What Claude Code gets</p><button type="button" id="play" hidden>Play again</button></div>
+          <ol class="text" id="text" aria-labelledby="cap-text">
+            <li style="--x:.0583;--y:.0573;--w:.3599;--h:.1133">Deploy failed</li>
+            <li style="--x:.0583;--y:.2520;--w:.7063;--h:.0767">PORT is 3000. This app needs 8080.</li>
+            <li style="--x:.0583;--y:.4354;--w:.1104;--h:.0667">Owner</li>
+            <li class="hid" style="--y:.5227;--h:.1133"><span>[EMAIL]</span></li>
+            <li style="--x:.0583;--y:.7387;--w:.1521;--h:.0667">AWS key</li>
+            <li class="hid" style="--y:.8413;--h:.0733"><span>[AWS_KEY]</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SETUP stays the first section after the demo. Never show the brew part without "&& cheapturn setup". -->
+  <section class="setup wrap cols" id="setup" tabindex="-1" aria-labelledby="setup-h">
+    <div>
+      <h2 id="setup-h">Set it up on your Mac</h2>
+      <div class="send" id="send" hidden>
+        <button type="button" id="share">Send this to my Mac</button>
+        <p class="said" id="sent" role="status"></p>
+      </div>
+      <p>For Claude Code, and the Code tab of the Claude desktop app. Paste this line into Terminal.</p>
+      <div class="cmd">
+        <code id="cmd">brew install <span>all-caps-dev/tap/cheapturn</span> <span>&amp;&amp; cheapturn setup</span></code>
+        <button type="button" id="copy" hidden>Copy</button>
+      </div>
+      <p class="said" id="said" role="status"></p>
+      <p class="warn"><strong>Homebrew alone protects nothing.</strong> Until setup finishes and says “Protected”, and you start a new Claude session, a pasted screenshot still goes to Claude as a picture.</p>
+      <p>You need macOS 13 or newer, <a href="https://brew.sh">Homebrew</a>, Node 22 or newer, Claude Code 2.1.346 or newer, and a paid Claude plan.</p>
+    </div>
+    <div>
+      <h3>What happens after you paste it</h3>
+      <ol class="steps">
+        <li>Homebrew installs cheapturn.</li>
+        <li>Setup shows the changes it will make to Claude Code and asks first. Press Return to say yes.</li>
+        <li>It checks its work. Leave Terminal open until it says “Protected”, or “Not protected yet” and the reason.</li>
+        <li><strong>Start a new Claude session.</strong> Sessions that are already open are not protected.</li>
+        <li>Paste a test screenshot with nothing private in it, in each app you use. Setup tells you what to look for.</li>
+      </ol>
+      <h3>In the Claude desktop app</h3>
+      <p>The same line sets up the Code tab, if your Mac has the <code>claude</code> command. Afterwards, quit the app with Command-Q, reopen it, and start a new session in the Code tab.</p>
+      <p>Only have the desktop app? Follow the <a href="https://docs.cheapturn.app/install/">install guide</a> to add cheapturn inside the app.</p>
+      <p>The app’s Chat tab, claude.ai and the mobile app are not protected.</p>
+    </div>
+  </section>
+
+  <section class="claim wrap" aria-labelledby="claim">
+    <h2 id="claim">82% fewer image tokens <span>on the images and PDFs it read.</span></h2>
+    <div class="cols">
+      <dl class="cut">
+        <div><dt>As pictures</dt><dd class="full"><span>5,462,472 image tokens</span></dd></div>
+        <div><dt>As text</dt><dd class="less"><span>980,699 text tokens</span></dd></div>
+      </dl>
+      <div>
+        <p>This is 60 days of its maker’s own use, to December 21, 2026. It ran 4,159 times on images and PDFs.</p>
+        <p>It counts image tokens only, not a whole bill. The totals are estimates at Claude’s image rates.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="charts wrap">
+    <section class="chart" aria-labelledby="graph-h">
+      <h2 id="graph-h">An image’s cost repeats on every turn <span>until compaction.</span></h2>
+      <!-- chart:graph -->
+      <svg class="plot wide" viewBox="70 330 1460 425" role="img" aria-label="Line chart of tokens read, for four high-resolution screenshots read again on every turn until compaction. By turn 30, 272,160 image tokens, or an estimated 21,990 text tokens. Every value is under See the numbers, below."><text class="muted" x="80" y="370">Tokens read</text><text class="muted" x="1180" y="370">By turn 30</text><text class="muted axis end" x="209" y="410">272,160</text><text class="muted axis end" x="209" y="503">181,440</text><text class="muted axis end" x="209" y="596">90,720</text><text class="muted axis end" x="209" y="689">0</text><rect class="grid" x="235" y="399" width="891" height="2"/><rect class="grid" x="235" y="492" width="891" height="2"/><rect class="grid" x="235" y="585" width="891" height="2"/><text class="muted" x="80" y="731">Turn</text><text class="ink axis mid" x="248" y="731">1</text><text class="ink axis mid" x="366.9" y="731">5</text><text class="ink axis mid" x="515.5" y="731">10</text><text class="ink axis mid" x="664.1" y="731">15</text><text class="ink axis mid" x="812.8" y="731">20</text><text class="ink axis mid" x="1110" y="731">30</text><clipPath id="cost-repeats-plot"><rect x="235" y="380" width="930" height="299"/></clipPath><g clip-path="url(#cost-repeats-plot)"><path class="line s-rust" stroke-width="7" d="M248 669.7 L366.9 632.5 L515.5 586 L664.1 539.5 L812.8 493 L1110 400"/><path class="line s-rust" stroke-width="4" d="M1110 400H1150"/><path class="rust" d="M243 664.7h10v10h-10z M356.9 622.5h20v20h-20z M505.5 576h20v20h-20z M654.1 529.5h20v20h-20z M802.8 483h20v20h-20z M1100 390h20v20h-20z"/><path class="line s-blue" stroke-width="7" d="M248 678.2 L366.9 675.2 L515.5 671.5 L664.1 667.7 L812.8 664 L1110 656.5"/><path class="line s-blue" stroke-width="4" d="M1110 656.5H1150"/><circle class="blue" cx="248" cy="678.2" r="5"/><circle class="blue" cx="366.9" cy="675.2" r="10"/><circle class="blue" cx="515.5" cy="671.5" r="10"/><circle class="blue" cx="664.1" cy="667.7" r="10"/><circle class="blue" cx="812.8" cy="664" r="10"/><circle class="blue" cx="1110" cy="656.5" r="10"/></g><path class="muted" d="M235 678h891v2h-891z M247 680h2v13h-2z M365.9 680h2v13h-2z M514.5 680h2v13h-2z M663.1 680h2v13h-2z M811.8 680h2v13h-2z M1109 680h2v13h-2z"/><text class="rust num" x="1178" y="447">272,160</text><text class="rust" x="1180" y="492">As images</text><text class="blue num" x="1178" y="634">21,990</text><text class="blue" x="1180" y="677">As text</text></svg>
+      <svg class="plot narrow chart-small" viewBox="0 0 720 640" role="img" aria-label="Line chart of tokens read, for four high-resolution screenshots read again on every turn until compaction. By turn 30, 272,160 image tokens, or an estimated 21,990 text tokens. Every value is under See the numbers, below."><text class="muted" x="20" y="40">Tokens read</text><text class="rust end" x="700" y="40">As images, by turn 30</text><text class="rust num end" x="700" y="104">272,160</text><text class="blue end" x="500" y="466">As text</text><text class="blue num end" x="700" y="466">21,990</text><text class="muted axis" x="20" y="138">272,160</text><text class="muted axis" x="20" y="264.7">181,440</text><text class="muted axis" x="20" y="391.3">90,720</text><rect class="grid" x="20" y="149" width="680" height="2"/><rect class="grid" x="20" y="275.7" width="680" height="2"/><rect class="grid" x="20" y="402.3" width="680" height="2"/><text class="ink axis mid" x="40" y="582">1</text><text class="ink axis mid" x="128.3" y="582">5</text><text class="ink axis mid" x="238.6" y="582">10</text><text class="ink axis mid" x="349" y="582">15</text><text class="ink axis mid" x="459.3" y="582">20</text><text class="ink axis mid" x="680" y="582">30</text><text class="muted" x="20" y="628">Turn</text><clipPath id="cost-repeats-narrow-plot"><rect x="20" y="130" width="680" height="400"/></clipPath><g clip-path="url(#cost-repeats-narrow-plot)"><path class="line s-rust" stroke-width="7" d="M40 517.3 L128.3 466.7 L238.6 403.3 L349 340 L459.3 276.7 L680 150"/><path class="rust" d="M35 512.3h10v10h-10z M118.3 456.7h20v20h-20z M228.6 393.3h20v20h-20z M339 330h20v20h-20z M449.3 266.7h20v20h-20z M670 140h20v20h-20z"/><path class="line s-blue" stroke-width="7" d="M40 529 L128.3 524.9 L238.6 519.8 L349 514.6 L459.3 509.5 L680 499.3"/><circle class="blue" cx="40" cy="529" r="5"/><circle class="blue" cx="128.3" cy="524.9" r="10"/><circle class="blue" cx="238.6" cy="519.8" r="10"/><circle class="blue" cx="349" cy="514.6" r="10"/><circle class="blue" cx="459.3" cy="509.5" r="10"/><circle class="blue" cx="680" cy="499.3" r="10"/></g><path class="muted" d="M20 529h680v2h-680z M39 531h2v13h-2z M127.3 531h2v13h-2z M237.6 531h2v13h-2z M348 531h2v13h-2z M458.3 531h2v13h-2z M679 531h2v13h-2z"/></svg>
+      <!-- /chart:graph -->
+      <div class="limit">
+        <svg class="mark" viewBox="0 0 54 56" aria-hidden="true"><path stroke-width="6" d="M44 13A22 22 0 1 0 48 37 M44 0V16H28"/></svg>
+        <div>
+          <p><strong>Tokens read, not dollars. Cached reads can cost less.</strong></p>
+          <p>This is one worked example: four high-resolution screenshots, read again on every turn until compaction, when Claude Code shortens the conversation. The token counts are estimates.</p>
+          <details>
+            <summary>See the numbers</summary>
+            <div class="scroll"><table>
+              <caption>Total tokens read by the end of each turn</caption>
+              <thead><tr><th scope="col">Turn</th><th scope="col">Image tokens</th><th scope="col">Text tokens</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>9,072</td><td>733</td></tr>
+                <tr><th scope="row">5</th><td>45,360</td><td>3,665</td></tr>
+                <tr><th scope="row">10</th><td>90,720</td><td>7,330</td></tr>
+                <tr><th scope="row">15</th><td>136,080</td><td>10,995</td></tr>
+                <tr><th scope="row">20</th><td>181,440</td><td>14,660</td></tr>
+                <tr><th scope="row">30</th><td>272,160</td><td>21,990</td></tr>
+              </tbody>
+            </table></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="chart" aria-labelledby="scan-h">
+      <h2 id="scan-h">Cheapturn reads the image <span>on your Mac.</span></h2>
+      <!-- chart:scan -->
+      <svg class="plot wide" viewBox="70 335 1460 385" role="img" aria-label="Image, then Vision OCR, then redaction, then text: these four steps run on your Mac. The text then goes to the agent, outside your Mac."><rect class="tint s-blue" x="82" y="369" width="1118" height="340" rx="25" stroke-width="4" stroke-dasharray="13 11"/><rect class="blue" x="116" y="344" width="219" height="54" rx="9"/><text class="paper mid" x="225" y="383">Your Mac</text><g transform="translate(165 457)"><path class="paper s-ink" stroke-width="6" stroke-linejoin="round" d="M8 18H104V94H8Z"/><circle class="ink" cx="34" cy="42" r="9"/><path class="ink s-ink" stroke-width="4" stroke-linejoin="round" d="M9 80L36 59L54 74L78 45L103 70V93H9Z"/></g><g transform="translate(444 457)"><path class="line s-blue" stroke-width="6" d="M5 31V7H29 M83 7H107V31 M5 81V105H29 M83 105H107V81"/><path class="line s-blue" stroke-width="7" d="M32 32H80M56 32V80M44 80H68"/><path class="line s-rust" stroke-width="4" d="M0 56H112"/></g><g transform="translate(723 457)"><rect class="blue" x="8" y="12" width="96" height="11" rx="3"/><rect class="blue" x="8" y="37" width="96" height="37" rx="4"/><rect class="blue" x="8" y="88" width="66" height="11" rx="3"/><path class="line s-paper" stroke-width="4" d="M37 46H29V65H37M75 46H83V65H75"/></g><g transform="translate(1002 457)"><path class="paper s-blue" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M19 6H72L95 29V106H19Z M72 7V30H94 M35 47H77M35 64H77M35 81H60"/></g><g transform="translate(1361 457)"><path class="line s-ink" stroke-width="6" d="M56 28V11M4 57V72M108 57V72"/><circle class="ink" cx="56" cy="10" r="8"/><rect class="ink" x="12" y="26" width="88" height="73" rx="19"/><rect class="paper" x="24" y="39" width="64" height="37" rx="10"/><circle class="ink" cx="43" cy="57" r="6"/><circle class="ink" cx="69" cy="57" r="6"/><rect class="paper" x="43" y="84" width="26" height="5" rx="2"/></g><path class="line s-blue" stroke-width="5" d="M321 514h79m-14 -14 14 14 -14 14 M600 514h79m-14 -14 14 14 -14 14 M879 514h79m-14 -14 14 14 -14 14"/><path class="line s-ink" stroke-width="5" d="M1140 514h174m-14 -14 14 14 -14 14"/><text class="ink step mid" x="221" y="636">Image</text><text class="ink step mid" x="500" y="636">Vision OCR</text><text class="ink step mid" x="779" y="636">Redaction</text><text class="ink step mid" x="1058" y="636">Text</text><text class="ink step mid" x="1417" y="636">Agent</text></svg>
+      <svg class="plot narrow" viewBox="0 0 720 1060" role="img" aria-label="Image, then Vision OCR, then redaction, then text: these four steps run on your Mac. The text then goes to the agent, outside your Mac."><rect class="tint s-blue" x="22" y="32" width="676" height="800" rx="25" stroke-width="4" stroke-dasharray="13 11"/><rect class="blue" x="56" y="7" width="219" height="54" rx="9"/><text class="paper mid" x="165" y="46">Your Mac</text><g transform="translate(120 90)"><path class="paper s-ink" stroke-width="6" stroke-linejoin="round" d="M8 18H104V94H8Z"/><circle class="ink" cx="34" cy="42" r="9"/><path class="ink s-ink" stroke-width="4" stroke-linejoin="round" d="M9 80L36 59L54 74L78 45L103 70V93H9Z"/></g><g transform="translate(120 275)"><path class="line s-blue" stroke-width="6" d="M5 31V7H29 M83 7H107V31 M5 81V105H29 M83 105H107V81"/><path class="line s-blue" stroke-width="7" d="M32 32H80M56 32V80M44 80H68"/><path class="line s-rust" stroke-width="4" d="M0 56H112"/></g><g transform="translate(120 460)"><rect class="blue" x="8" y="12" width="96" height="11" rx="3"/><rect class="blue" x="8" y="37" width="96" height="37" rx="4"/><rect class="blue" x="8" y="88" width="66" height="11" rx="3"/><path class="line s-paper" stroke-width="4" d="M37 46H29V65H37M75 46H83V65H75"/></g><g transform="translate(120 645)"><path class="paper s-blue" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M19 6H72L95 29V106H19Z M72 7V30H94 M35 47H77M35 64H77M35 81H60"/></g><g transform="translate(120 930)"><path class="line s-ink" stroke-width="6" d="M56 28V11M4 57V72M108 57V72"/><circle class="ink" cx="56" cy="10" r="8"/><rect class="ink" x="12" y="26" width="88" height="73" rx="19"/><rect class="paper" x="24" y="39" width="64" height="37" rx="10"/><circle class="ink" cx="43" cy="57" r="6"/><circle class="ink" cx="69" cy="57" r="6"/><rect class="paper" x="43" y="84" width="26" height="5" rx="2"/></g><path class="line s-blue" stroke-width="5" d="M176 210v46m-14 -14 14 14 14 -14 M176 395v46m-14 -14 14 14 14 -14 M176 580v46m-14 -14 14 14 14 -14"/><path class="line s-ink" stroke-width="5" d="M176 772v132m-14 -14 14 14 14 -14"/><text class="ink step" x="290" y="160">Image</text><text class="ink step" x="290" y="345">Vision OCR</text><text class="ink step" x="290" y="530">Redaction</text><text class="ink step" x="290" y="715">Text</text><text class="ink step" x="290" y="1005">Agent</text></svg>
+      <!-- /chart:scan -->
+      <div class="limit">
+        <svg class="mark" viewBox="0 0 54 56" aria-hidden="true"><path stroke-width="5" d="M27 2L49 10V26Q49 42 27 53Q5 42 5 26V10Z M16 26L24 34L38 18"/></svg>
+        <div>
+          <p><strong>Apple’s Vision framework. No network, no cloud OCR, no extra API calls.</strong></p>
+          <p>That is the reading and the hiding. The text then goes to Claude. A photo with no words in it, or a picture you choose to send, still goes as an image.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="facts wrap">
+    <section class="cols">
+      <h2>What it hides</h2>
+      <div>
+        <p>38 types of secrets and personal data, when it can read them. They include API keys, passwords, card numbers, Social Security numbers, bank details, emails, phone numbers and IP addresses.</p>
+        <p><strong>It does not hide names or street addresses.</strong> It can also miss things: small or blurry text, a misread letter, a QR code, a password with no label. Check what you share.</p>
+      </div>
+    </section>
+    <section class="cols">
+      <h2>What it works with</h2>
+      <div>
+        <p>Claude Code on a Mac: in the terminal, in VS Code, and in the Code tab of the Claude desktop app.</p>
+        <p>Codex and Antigravity are experimental. Some of their apps can still send the original picture. <a href="https://docs.cheapturn.app/install/#supported-apps">See which apps are covered</a>.</p>
+      </div>
+    </section>
+    <section class="cols">
+      <h2>Who makes it</h2>
+      <div>
+        <p>Ryan Ilano, a staff product designer and accessibility lead. More work is at <a href="https://ilano.fyi">ilano.fyi</a>.</p>
+        <p>Cheapturn is free and open source, under the MIT license. The code is on <a href="https://github.com/all-caps-dev/cheapturn">GitHub</a>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
