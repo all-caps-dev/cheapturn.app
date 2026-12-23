@@ -58,7 +58,7 @@
     play.textContent = 'Pause';
     let last = performance.now();
     raf = requestAnimationFrame(function tick(ts) {
-      show(now + Math.max(0, ts - last)); last = ts;
+      show(now + Math.min(100, Math.max(0, ts - last))); last = ts;   // capped, so time in a hidden tab does not count
       if (now >= END) stop(); else raf = requestAnimationFrame(tick);
     });
   }
