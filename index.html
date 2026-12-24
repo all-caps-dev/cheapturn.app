@@ -86,6 +86,7 @@
       <p class="said" id="said" role="status"></p>
       <p class="warn"><strong>Homebrew alone protects nothing.</strong> Until setup finishes and says “Protected”, and you start a new Claude session, a pasted screenshot still goes to Claude as a picture.</p>
       <p>You need macOS 13 or newer, <a href="https://brew.sh">Homebrew</a>, Node 22 or newer, Claude Code 2.1.346 or newer, and a paid Claude plan or a Claude Console account.</p>
+      <p>Changed your mind? <a href="https://docs.cheapturn.app/install/#remove-it">How to remove it</a>.</p>
     </div>
     <div>
       <h3>What happens after you paste it</h3>
@@ -159,7 +160,8 @@
         <svg class="mark" viewBox="0 0 54 56" aria-hidden="true"><path stroke-width="5" d="M27 2L49 10V26Q49 42 27 53Q5 42 5 26V10Z M16 26L24 34L38 18"/></svg>
         <div>
           <p><strong>Apple’s Vision framework. No network, no cloud OCR, no extra API calls.</strong></p>
-          <p>That is the reading and the hiding. The text then goes to Claude. A photo with no words that Claude opens from a file, a picture another tool takes, or one you choose to send still goes as an image.</p>
+          <p>That is the reading and the hiding. The text then goes to Claude. A pasted picture with no words in it is held back. One that Claude opens from a file goes to Claude as it is, and so does a picture another tool takes.</p>
+          <p><strong>Need Claude to see the picture?</strong> Add <code>#pixels</code> to the message you paste it in. Claude gets a copy with the secrets it finds painted black.</p>
         </div>
       </div>
     </section>
@@ -170,7 +172,7 @@
       <h2>What it hides</h2>
       <div>
         <p>38 types of secrets and personal data, when it can read them. They include API keys, passwords, card numbers, Social Security numbers, bank details, emails, phone numbers and IP addresses.</p>
-        <p><strong>It does not hide names, street addresses, usernames or hostnames.</strong> It can also miss things: small or blurry text, a misread letter, a QR code, a password with no label. Check what you share.</p>
+        <p><strong>It does not hide names, street addresses, dates of birth, usernames or hostnames.</strong> It can also miss things: small or blurry text, a misread letter, a QR code, a password with no label. Check what you share.</p>
       </div>
     </section>
     <section class="cols">
