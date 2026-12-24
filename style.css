@@ -33,7 +33,7 @@ h1,h2{letter-spacing:-.065em;line-height:1;font-size:clamp(2rem,4.5vw,4rem)}
 h1{font-size:clamp(2.35rem,5.8vw,5.1rem);margin:.28em 0}
 h1 span,.tag,#later,footer a,figcaption strong,.warn strong{color:var(--green)}
 .lead{font-size:1.32rem;line-height:1.46;max-width:26em;letter-spacing:-.014em}
-.install{margin:2.1rem 0 .6rem;letter-spacing:0}
+.install{margin:2.1rem 0 .6rem;letter-spacing:0;font-weight:700}
 .command{background:#14281e;border:1px solid var(--line);color:white;padding:.5rem .5rem .5rem 1.15rem;border-radius:.65rem;gap:.7rem;max-width:35rem}
 code{overflow-wrap:anywhere}
 p code{font-size:.92em}
@@ -45,7 +45,7 @@ p code{font-size:.92em}
 #later{margin-top:.6rem}
 [role=status]{font-size:1rem;font-weight:600}
 [role=status]:not(:empty){margin-top:.4rem}
-.for{font-size:1rem;margin-bottom:.8rem;max-width:35rem}
+.for{font-size:1rem;margin:.8rem 0 0;max-width:35rem}
 .steps{margin:1.1rem 0 0;padding-left:1.4rem;max-width:35rem}
 .steps li{padding-left:.3rem}
 .steps li+li{margin-top:.35rem}
@@ -56,6 +56,7 @@ img{width:100%;height:auto;display:block}
 figcaption{font-size:1rem}
 figcaption strong{display:block;font-size:1.55rem;letter-spacing:-.035em}
 figcaption span{display:block;margin:.3rem 0}
+figcaption small,figcaption .sum{text-wrap:balance}
 figcaption small{display:block;font-size:.9375rem;margin-top:.3rem}
 #example{border-block:1px solid var(--line);padding:4rem 0}
 #how{margin:.4em 0 .3em}
@@ -98,7 +99,7 @@ nav a{font-size:.9rem}
 .hero{padding:2.5rem 0;gap:1rem}
 h1{font-size:clamp(2.4rem,12.4vw,4rem);margin:.36em 0}
 .lead{font-size:1.14rem}
-.install{margin-top:1.5rem;font-size:.88rem}
+.install{margin-top:1.5rem;font-size:1rem}
 .command{padding:.8rem}
 #copy-line{flex:1 0 auto}
 figure{width:100%;max-width:28rem;margin:auto}
