@@ -28,7 +28,8 @@ nav,footer>div:last-child{gap:0 2rem}
 .hero{padding:clamp(3rem,6vw,6rem) 0 4rem;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:2%}
 .tag,h3,.install,code,figcaption span,.out{font:500 .94rem/1.55 Menlo,Consolas,monospace}
 .tag,h3{text-transform:uppercase;letter-spacing:.08em;font-weight:bold;font-size:.84rem;gap:.7em}
-.tag i{width:.77em;height:.77em;background:var(--green)}
+.tag{flex-wrap:nowrap;align-items:flex-start;text-wrap:balance}
+.tag i{flex:none;margin-top:.39em;width:.77em;height:.77em;background:var(--green)}
 h1,h2{letter-spacing:-.065em;line-height:1;font-size:clamp(2rem,4.5vw,4rem)}
 h1{font-size:clamp(2.35rem,5.8vw,5.1rem);margin:.28em 0}
 h1 span,.tag,#later,footer a,figcaption strong,.warn strong{color:var(--green)}
