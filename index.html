@@ -3,12 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<title>cheapturn: screenshots into text for Claude Code</title>
+<meta name="description" content="Cheapturn reads a screenshot on your Mac, hides the secrets it finds, and gives Claude Code the text instead of the picture. Free and open source.">
+<link rel="canonical" href="https://cheapturn.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cheapturn">
+<meta property="og:url" content="https://cheapturn.app/">
+<meta property="og:title" content="cheapturn: screenshots into text for Claude Code">
+<meta property="og:description" content="It reads a screenshot on your Mac, hides the secrets it finds, and gives Claude Code the text instead of the picture. Free and open source.">
+<meta property="og:image" content="https://cheapturn.app/img/social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="cheapturn. Screenshots in. Text out. 82% fewer image tokens on the images and PDFs it read. Beside the words, a stack of green and white perforated paper with 82% printed on the top sheet.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<title>cheapturn</title>
-<style>body{font:1.25rem/1.5 system-ui,sans-serif;margin:4rem 1.5rem}</style>
+<meta name="theme-color" content="#f8f9f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101e18" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main><h1>cheapturn opens in January.</h1></main>
+<a class="skip" href="#main">Skip to main content</a>
+<svg hidden aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M7 8 12 3l5 5m-5-5v12m-6-4H3v10h18V11h-3"/></symbol>
+</svg>
+
+<header>
+<div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 15h5v-5h5V5h6v10h9V4h7v18H18v10h-6v-5H7v-5H2z"/></svg>cheapturn</div>
+<nav aria-label="Main">
+<a class="wide" href="#example">How it works</a>
+<a href="https://docs.cheapturn.app">Docs</a>
+<a href="https://github.com/all-caps-dev/cheapturn">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="title">
+<div class="intro">
+<p class="tag"><i></i> Claude Code CLI + GUI, T3 Code, Herdr, Orca</p>
+<h1 id="title">Screenshots in.<br><span>Text out.</span></h1>
+<p class="lead">cheapturn reads a screenshot on your Mac, hides secrets it finds and gives Claude Code the text instead of the image.</p>
+
+<!-- SETUP comes first. Never show the brew part without "&& cheapturn setup". -->
+<div id="setup">
+<h2 class="install">Paste this line into Terminal</h2>
+<div class="command"><code id="cmd">brew install <span>all-caps-dev/tap/cheapturn</span> <span>&amp;&amp; cheapturn setup</span></code><button type="button" id="copy-line" aria-label="Copy setup line" hidden><svg aria-hidden="true"><use href="#copy"/></svg>Copy</button></div>
+<button type="button" id="later" hidden><svg aria-hidden="true"><use href="#share"/></svg>Send to my Mac</button>
+<p id="said" role="status"></p>
+<p class="for">For Claude Code, and the Code tab of the Claude desktop app. Needs <a href="https://brew.sh">Homebrew</a>. Only have the desktop app? Follow the <a href="https://docs.cheapturn.app/install/">install guide</a> instead.</p>
+<ol class="steps">
+<li>Setup shows what it will change and asks first. Press Return to say yes.</li>
+<li>Leave Terminal open until it says <strong>“Protected”</strong>. “Not protected yet” comes with the reason and what to do.</li>
+<li><strong>Start a new Claude session.</strong> Desktop app: quit with Command-Q and reopen it first. Open sessions are not protected.</li>
+</ol>
+<p class="warn"><strong>Homebrew alone protects nothing.</strong> Until setup says “Protected” and you start a new session, a pasted screenshot still goes to Claude as a picture.</p>
+</div>
+</div>
+
+<figure>
+<img src="paper.svg" alt="" width="600" height="455">
+<figcaption><strong>“It cut my image tokens by 82%”</strong>on the images and PDFs it read
+<span class="sum">5,462,472 image tokens → 980,699 text tokens</span>Ryan Ilano, 60 days to December 21, 2026
+<small>Estimates at Claude’s image rates. Image tokens only, not a whole bill.</small></figcaption>
+</figure>
+
+<div class="fine three">
+<div><h3>What you need</h3><p>macOS 13 or newer, Homebrew, Claude Code 2.1.346 or newer and a paid Claude plan. In Terminal, a Claude Console account also works. The plugin’s MCP tools need Node 22 or newer.</p></div>
+<div><h3>In the desktop app</h3><p>The same line sets up the Code tab if your Mac has the <code>claude</code> command. Start the new session in the Code tab, under Local.</p></div>
+<div><h3>Try it first</h3><p>Paste a test screenshot with nothing private in it, in each app you use. Setup tells you what to look for. Changed your mind? <a href="https://docs.cheapturn.app/install/#remove-it">How to remove it</a>.</p></div>
+</div>
+</section>
+
+<section id="example" aria-labelledby="how">
+<p class="tag"><i></i> How it works</p>
+<h2 id="how">What Claude sees</h2>
+<p>cheapturn uses Apple’s Vision framework to read screenshots and PDFs. The reading and the hiding happen on your Mac, with no network and no AI model. The text then goes to Claude.</p>
+<div class="pair">
+<div><h3>A made-up screenshot</h3>
+<div class="screen" role="img" aria-label="Made-up screenshot of a failed deployment, with a missing dependency. Black bars cover the owner’s email address and the host’s IP address.">
+<div class="bar"><b></b>Deployments</div>
+<div class="details"><strong>Build failed</strong><br>Missing dependency<hr>Owner <i></i><br>Host <i></i></div>
+</div></div>
+<div><h3>Text Claude Code gets</h3>
+<div class="out">Deployments<br>Build failed<br>Missing dependency<br><br>Owner <mark>[EMAIL]</mark><br>Host <mark>[IPV4]</mark></div></div>
+</div>
+<div class="fine">
+<div><h3>What it hides</h3><p>38 types of secrets and personal data, when it can read them. They include API keys, passwords, card numbers, Social Security numbers, emails, phone numbers and IP addresses.</p></div>
+<div><h3>What it does not hide</h3><p>Names, street addresses, dates of birth, usernames and hostnames. It can also miss things: small or blurry text, a misread letter, a QR code, a password with no label. Check what you share.</p></div>
+<div><h3>What still goes as a picture</h3><p>A picture Claude opens from a file, if it has no words cheapturn can find. A picture another tool takes, such as a browser screenshot. Anything in a cloud session, the app’s Chat tab, claude.ai or the mobile app.</p></div>
+<div><h3>PDFs</h3><p><strong>Don’t attach a PDF as a file.</strong> It goes to Claude as it is, secrets included. Give Claude its path instead. A PDF with no words cheapturn can find still goes whole. If Claude asks to send the original, choose No and ask for a few pages.</p></div>
+<div><h3>Need Claude to see it?</h3><p>A pasted picture with no words is held back. Add <code>#pixels</code> to the message you paste it in, and Claude gets a copy with the secrets it finds painted black.</p></div>
+<div><h3>Using another app?</h3><p>It also covers Claude Code in VS Code. It does not run on Linux or Windows. Codex and Antigravity are experimental. They and Cursor each need their own setup, and a picture you paste there can still go to the model as it is. <a href="https://docs.cheapturn.app/install/#supported-apps">See which apps are covered</a>.</p></div>
+</div>
+</section>
+</main>
+
+<footer><div><h2>Made by Ryan Ilano</h2><p>Staff product designer and accessibility lead</p><p>Cheapturn is free and open source, under the MIT license.</p></div>
+<div><a href="https://ilano.fyi">Work with Ryan <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a href="https://github.com/all-caps-dev/cheapturn">Follow on GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a></div></footer>
+<script src="script.js"></script>
 </body>
 </html>

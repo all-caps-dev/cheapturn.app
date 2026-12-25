@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 455">
+<defs>
+<pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#14281e"/></pattern>
+<g id="sheet" transform="matrix(.95 -.27 .58 .79 33 134)" stroke="#14281e" stroke-width="3" stroke-linejoin="round">
+<path d="M0 0H396V268H0Z"/>
+<path d="M0 0H396V268H0Z" fill="none" stroke="#f0ffd8" stroke-width="1" transform="translate(2 2) scale(.99 .985)"/>
+</g>
+<path id="shine" d="M0 -24V-9H-7V-4H-18V4H-7V9H0V24H7V9H14V4H25V-4H14V-9H7V-24Z"/>
+</defs>
+<path d="M19 241 400 123 593 320 201 447Z" fill="url(#dots)"/>
+<use href="#sheet" y="68" fill="#14281e"/><use href="#sheet" y="60" fill="#deffb2"/><use href="#sheet" y="50" fill="#7dd95d"/><use href="#sheet" y="40" fill="#deffb2"/><use href="#sheet" y="30" fill="#7dd95d"/><use href="#sheet" y="20" fill="#deffb2"/><use href="#sheet" y="10" fill="#7dd95d"/><use href="#sheet" y="0" fill="#b4fc69"/>
+<g transform="matrix(.95 -.27 .58 .79 33 134)" fill="#14281e">
+<circle cx="13" cy="14" r="5.4"/><circle cx="13" cy="38" r="5.4"/><circle cx="13" cy="62" r="5.4"/><circle cx="13" cy="86" r="5.4"/><circle cx="13" cy="110" r="5.4"/><circle cx="13" cy="134" r="5.4"/><circle cx="13" cy="158" r="5.4"/><circle cx="13" cy="182" r="5.4"/><circle cx="13" cy="206" r="5.4"/><circle cx="13" cy="230" r="5.4"/><circle cx="13" cy="254" r="5.4"/><circle cx="383" cy="14" r="5.4"/><circle cx="383" cy="38" r="5.4"/><circle cx="383" cy="62" r="5.4"/><circle cx="383" cy="86" r="5.4"/><circle cx="383" cy="110" r="5.4"/><circle cx="383" cy="134" r="5.4"/><circle cx="383" cy="158" r="5.4"/><circle cx="383" cy="182" r="5.4"/><circle cx="383" cy="206" r="5.4"/><circle cx="383" cy="230" r="5.4"/><circle cx="383" cy="254" r="5.4"/>
+<path d="M26 0V268M370 0V268" stroke="#14281e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<path d="M39 24H357M39 31H357M39 230H357M39 237H357" stroke="#14281e" stroke-width="2"/>
+<path d="M62 56h16v20h-16zM78 56h16v20h-16zM94 56h16v20h-16zM142 56h16v20h-16zM158 56h16v20h-16zM174 56h16v20h-16zM190 56h16v20h-16zM238 56h16v20h-16zM254 56h16v20h-16zM318 56h16v20h-16zM334 56h16v20h-16zM46 76h16v20h-16zM62 76h16v20h-16zM94 76h16v20h-16zM110 76h16v20h-16zM190 76h16v20h-16zM206 76h16v20h-16zM238 76h16v20h-16zM254 76h16v20h-16zM302 76h16v20h-16zM318 76h16v20h-16zM46 96h16v20h-16zM62 96h16v20h-16zM94 96h16v20h-16zM110 96h16v20h-16zM190 96h16v20h-16zM206 96h16v20h-16zM286 96h16v20h-16zM302 96h16v20h-16zM62 116h16v20h-16zM78 116h16v20h-16zM94 116h16v20h-16zM158 116h16v20h-16zM174 116h16v20h-16zM190 116h16v20h-16zM270 116h16v20h-16zM286 116h16v20h-16zM46 136h16v20h-16zM62 136h16v20h-16zM94 136h16v20h-16zM110 136h16v20h-16zM142 136h16v20h-16zM158 136h16v20h-16zM254 136h16v20h-16zM270 136h16v20h-16zM46 156h16v20h-16zM62 156h16v20h-16zM94 156h16v20h-16zM110 156h16v20h-16zM142 156h16v20h-16zM158 156h16v20h-16zM238 156h16v20h-16zM254 156h16v20h-16zM318 156h16v20h-16zM334 156h16v20h-16zM62 176h16v20h-16zM78 176h16v20h-16zM94 176h16v20h-16zM142 176h16v20h-16zM158 176h16v20h-16zM174 176h16v20h-16zM190 176h16v20h-16zM206 176h16v20h-16zM238 176h16v20h-16zM318 176h16v20h-16zM334 176h16v20h-16z" transform="translate(0 5)"/>
+</g>
+<g fill="#14281e" stroke="#b4fc69" stroke-width="2"><use href="#shine" transform="translate(76 64)"/><use href="#shine" transform="translate(116 35) scale(.54)"/><use href="#shine" transform="translate(521 368) scale(1.27)"/></g>
+</svg>
